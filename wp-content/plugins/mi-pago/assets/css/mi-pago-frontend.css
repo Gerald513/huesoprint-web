@@ -1,0 +1,49 @@
+/**
+ * Estilos frontend para Mi Pago
+ * Autor: Gerald Alberto
+ */
+
+.mi-pago-bank-accounts-box {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.mi-pago-dropzone-checkout:hover {
+    border-color: #2563eb !important;
+    background: #eff6ff !important;
+}
+
+.mi-pago-receipt-container {
+    transition: all 0.3s ease;
+}
+
+/* Tarjetas de cuentas bancarias seleccionables */
+.mi-pago-account-card {
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+.mi-pago-account-card:hover {
+    border-color: #3b82f6 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+.mi-pago-account-card.is-selected {
+    border-color: #2563eb !important;
+    background-color: #eff6ff !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15) !important;
+}
+
+.mi-pago-account-card input[type="radio"] {
+    accent-color: #2563eb;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.mi-pago-ajax-upload-form button:hover {
+    background-color: #15803d !important;
+}

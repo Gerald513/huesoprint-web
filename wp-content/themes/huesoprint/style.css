@@ -1,0 +1,1178 @@
+/*
+Theme Name: Hueso Print
+Theme URI: https://huesoprint.com
+Author: Gerald Alberto
+Author URI: https://geraldalberto.com
+Description: Tema oficial a medida para HUESO PRINT | HUESO JEANS. Inspirado en estética CMYK industrial y promocional, integrado de forma nativa con WooCommerce, Mi Vector, Mi Imprenta y Mi Pago. Todo el flujo contenido 100% dentro de la web.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+Text Domain: huesoprint
+Tags: e-commerce, woocommerce, custom-logo, print-shop, responsive-layout
+*/
+
+:root {
+    /* Paleta CMYK & Marca Hueso Print */
+    --hp-cyan: #00AEEF;
+    --hp-magenta: #EC008C;
+    --hp-yellow: #FFF200;
+    --hp-black: #111111;
+    --hp-charcoal: #181B22;
+    --hp-red: #E30613;
+    --hp-red-dark: #C81D25;
+    --hp-orange: #FF6B00;
+
+    /* Superficies y Neutros */
+    --hp-bg: #FFFFFF;
+    --hp-surface: #F8FAFC;
+    --hp-border: #E2E8F0;
+    --hp-text: #1E293B;
+    --hp-text-muted: #64748B;
+
+    /* Sombras y Radios */
+    --hp-radius: 10px;
+    --hp-radius-lg: 16px;
+    --hp-shadow: 0 4px 20px rgba(17, 17, 17, 0.06);
+    --hp-shadow-hover: 0 12px 30px rgba(17, 17, 17, 0.12);
+    --hp-max-width: 1240px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--hp-text);
+    background-color: var(--hp-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--hp-black);
+    margin-top: 0;
+    line-height: 1.2;
+}
+
+a {
+    color: var(--hp-red);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--hp-black);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.hp-container {
+    width: 100%;
+    max-width: var(--hp-max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   BARRA CMYK SUPERIOR Y TOPBAR
+   ========================================================================== */
+
+.hp-cmyk-strip {
+    height: 5px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+.hp-cmyk-strip span:nth-child(1) { background: var(--hp-cyan); }
+.hp-cmyk-strip span:nth-child(2) { background: var(--hp-magenta); }
+.hp-cmyk-strip span:nth-child(3) { background: var(--hp-yellow); }
+.hp-cmyk-strip span:nth-child(4) { background: var(--hp-black); }
+
+.hp-topbar {
+    background: var(--hp-charcoal);
+    color: #F1F5F9;
+    font-size: 12.5px;
+    padding: 8px 0;
+}
+
+.hp-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hp-topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hp-topbar a {
+    color: #CBD5E1;
+    font-weight: 600;
+}
+
+.hp-topbar a:hover {
+    color: var(--hp-yellow);
+}
+
+/* ==========================================================================
+   HEADER PRINCIPAL
+   ========================================================================== */
+
+.hp-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--hp-border);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.hp-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 76px;
+}
+
+.hp-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.hp-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.hp-brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    color: var(--hp-black);
+    text-transform: uppercase;
+}
+
+.hp-brand-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 5.5px;
+    color: var(--hp-text-muted);
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* Navegación */
+.hp-nav {
+    display: flex;
+    align-items: center;
+}
+
+.hp-nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 22px;
+}
+
+.hp-nav a {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--hp-black);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 8px 0;
+    position: relative;
+}
+
+.hp-nav a:hover,
+.hp-nav .current-menu-item > a {
+    color: var(--hp-red);
+}
+
+/* Acciones del Header (Buscador + Cuenta + Carrito) */
+.hp-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hp-search-form {
+    display: flex;
+    align-items: center;
+    background: var(--hp-surface);
+    border: 1.5px solid var(--hp-border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    transition: border-color 0.15s;
+}
+
+.hp-search-form:focus-within {
+    border-color: var(--hp-cyan);
+}
+
+.hp-search-form input[type="search"] {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    width: 170px;
+    color: var(--hp-black);
+}
+
+.hp-search-form button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 4px;
+}
+
+.hp-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--hp-black);
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.hp-cart-btn:hover {
+    background: var(--hp-red);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.hp-cart-count {
+    background: var(--hp-yellow);
+    color: var(--hp-black);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.hp-mobile-toggle {
+    display: none;
+    background: var(--hp-surface);
+    border: 1px solid var(--hp-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   BOTONES GLOBALES
+   ========================================================================== */
+
+.hp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 13px 26px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.hp-btn-primary {
+    background: var(--hp-red);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(227, 6, 19, 0.25);
+}
+
+.hp-btn-primary:hover {
+    background: var(--hp-red-dark);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.hp-btn-dark {
+    background: var(--hp-black);
+    color: #FFFFFF;
+}
+
+.hp-btn-dark:hover {
+    background: var(--hp-cyan);
+    color: var(--hp-black);
+    transform: translateY(-2px);
+}
+
+.hp-btn-outline {
+    background: #FFFFFF;
+    color: var(--hp-black);
+    border-color: var(--hp-black);
+}
+
+.hp-btn-outline:hover {
+    background: var(--hp-black);
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   HERO PRINCIPAL (INSPIRADO EN @HUESOPRINT)
+   ========================================================================== */
+
+.hp-hero {
+    position: relative;
+    background: #FFFFFF;
+    padding: 64px 0 72px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--hp-border);
+}
+
+/* Círculos CMYK decorativos en esquinas (como los posts técnicos de Hueso Print) */
+.hp-cmyk-blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hp-blob-cyan {
+    width: 240px;
+    height: 240px;
+    background: rgba(0, 174, 239, 0.14);
+    top: -80px;
+    left: -70px;
+}
+
+.hp-blob-magenta {
+    width: 200px;
+    height: 200px;
+    background: rgba(236, 0, 140, 0.12);
+    bottom: -70px;
+    right: 8%;
+}
+
+.hp-blob-yellow {
+    width: 140px;
+    height: 140px;
+    background: rgba(255, 242, 0, 0.28);
+    top: 20px;
+    right: -40px;
+}
+
+.hp-hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+}
+
+.hp-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--hp-red);
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    transform: rotate(-1deg);
+    box-shadow: 0 4px 12px rgba(227, 6, 19, 0.25);
+}
+
+.hp-hero h1 {
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+}
+
+.hp-hero h1 .hp-accent-red {
+    color: var(--hp-red);
+}
+
+.hp-hero-tagline {
+    font-size: 17px;
+    color: var(--hp-text-muted);
+    max-width: 560px;
+    margin-bottom: 28px;
+}
+
+.hp-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.hp-hero-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hp-spec-pill {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--hp-surface);
+    border: 1px solid var(--hp-border);
+    color: var(--hp-black);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+/* Tarjeta Promocional Derecha (estilo poster Oferta del Mes) */
+.hp-promo-card {
+    background: radial-gradient(circle at top right, #E30613 0%, #A6000A 100%);
+    color: #FFFFFF;
+    border-radius: var(--hp-radius-lg);
+    padding: 32px;
+    position: relative;
+    box-shadow: 0 20px 45px rgba(227, 6, 19, 0.25);
+    overflow: hidden;
+}
+
+.hp-promo-burst {
+    display: inline-block;
+    background: var(--hp-orange);
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 2px solid var(--hp-yellow);
+    margin-bottom: 14px;
+}
+
+.hp-promo-card h2 {
+    color: #FFFFFF;
+    font-size: 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.hp-promo-card p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14.5px;
+    margin-bottom: 20px;
+}
+
+.hp-price-tiers {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.hp-price-tier {
+    background: #FFFFFF;
+    color: var(--hp-black);
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.hp-price-tier .tier-size {
+    font-size: 14px;
+    color: var(--hp-text);
+}
+
+.hp-price-tier .tier-price {
+    font-size: 18px;
+    color: var(--hp-red);
+}
+
+/* ==========================================================================
+   SECCIONES GENERALES
+   ========================================================================== */
+
+.hp-section {
+    padding: 64px 0;
+}
+
+.hp-section-alt {
+    background: var(--hp-surface);
+    border-top: 1px solid var(--hp-border);
+    border-bottom: 1px solid var(--hp-border);
+}
+
+.hp-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.hp-section-kicker {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--hp-cyan);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.hp-section-header h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Grid de Técnicas de Impresión */
+.hp-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.hp-service-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--hp-border);
+    border-radius: var(--hp-radius);
+    padding: 24px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.hp-service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--hp-cyan);
+}
+
+.hp-service-card:nth-child(2)::before { background: var(--hp-magenta); }
+.hp-service-card:nth-child(3)::before { background: var(--hp-red); }
+.hp-service-card:nth-child(4)::before { background: var(--hp-yellow); }
+.hp-service-card:nth-child(5)::before { background: var(--hp-orange); }
+.hp-service-card:nth-child(6)::before { background: var(--hp-black); }
+.hp-service-card:nth-child(7)::before { background: var(--hp-cyan); }
+.hp-service-card:nth-child(8)::before { background: var(--hp-magenta); }
+
+.hp-service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--hp-shadow-hover);
+    border-color: var(--hp-black);
+}
+
+.hp-service-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.hp-service-card h3 {
+    font-size: 17px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.hp-service-card p {
+    font-size: 13.5px;
+    color: var(--hp-text-muted);
+    margin: 0;
+}
+
+.hp-service-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+}
+
+.hp-service-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--hp-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hp-service-price-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.hp-service-regular-price {
+    font-size: 12.5px;
+    color: var(--hp-text-muted);
+    font-weight: 600;
+}
+
+.hp-service-sale-badge {
+    background: var(--hp-red);
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+}
+
+.hp-service-price {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--hp-red);
+}
+
+.hp-service-cta {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--hp-black);
+    background: var(--hp-surface);
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: all 0.15s;
+}
+
+.hp-service-link:hover .hp-service-cta {
+    background: var(--hp-black);
+    color: #FFFFFF;
+}
+
+/* Flujo 100% Web */
+.hp-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.hp-step-card {
+    background: #FFFFFF;
+    border: 1px solid var(--hp-border);
+    border-radius: var(--hp-radius);
+    padding: 28px 24px;
+    box-shadow: var(--hp-shadow);
+}
+
+.hp-step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--hp-black);
+    color: var(--hp-yellow);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.hp-step-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+/* Sucursales Presenciales */
+.hp-branches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.hp-branch-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--hp-border);
+    border-radius: var(--hp-radius-lg);
+    padding: 28px;
+    box-shadow: var(--hp-shadow);
+}
+
+.hp-branch-badge {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(0, 174, 239, 0.12);
+    color: #0369A1;
+    margin-bottom: 10px;
+}
+
+.hp-branch-card h3 {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   WOOCOMMERCE OVERRIDES (LIMPIO Y ENFOCADO A CONVERSIÓN)
+   ========================================================================== */
+
+.hp-main-content {
+    padding: 40px 0 70px;
+    min-height: 60vh;
+}
+
+.woocommerce ul.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.woocommerce ul.products::before,
+.woocommerce ul.products::after {
+    display: none;
+}
+
+.woocommerce ul.products li.product {
+    width: 100% !important;
+    margin: 0 !important;
+    background: #FFFFFF;
+    border: 1.5px solid var(--hp-border);
+    border-radius: var(--hp-radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.woocommerce ul.products li.product:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--hp-shadow-hover);
+    border-color: var(--hp-black);
+}
+
+.woocommerce ul.products li.product a img {
+    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--hp-black);
+    padding: 0;
+    margin-bottom: 6px;
+}
+
+.woocommerce ul.products li.product .price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--hp-red);
+    margin-bottom: 12px;
+}
+
+.woocommerce ul.products li.product .button,
+.woocommerce #respond input#submit.alt,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce input.button.alt {
+    background-color: var(--hp-black);
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    border-radius: 8px;
+    padding: 11px 18px;
+    border: none;
+    transition: background 0.15s;
+}
+
+.woocommerce ul.products li.product .button:hover,
+.woocommerce #respond input#submit.alt:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce input.button.alt:hover {
+    background-color: var(--hp-red);
+    color: #FFFFFF;
+}
+
+.hp-vector-product-pill {
+    display: inline-block;
+    background: #EEF2FF;
+    color: #4338CA;
+    border: 1px solid #C7D2FE;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.hp-footer {
+    background: var(--hp-charcoal);
+    color: #CBD5E1;
+    padding: 56px 0 28px;
+}
+
+.hp-footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hp-footer h4 {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 14px;
+}
+
+.hp-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.hp-footer li {
+    margin-bottom: 8px;
+    font-size: 13.5px;
+}
+
+.hp-footer a {
+    color: #CBD5E1;
+}
+
+.hp-footer a:hover {
+    color: var(--hp-yellow);
+}
+
+.hp-footer-bottom {
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12.5px;
+    color: #94A3B8;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    .hp-hero-grid {
+        grid-template-columns: 1fr;
+    }
+    .hp-footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .hp-search-form {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .hp-mobile-toggle {
+        display: inline-flex;
+    }
+    .hp-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        border-bottom: 2px solid var(--hp-black);
+        padding: 16px 20px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+    .hp-nav.is-open {
+        display: block;
+    }
+    .hp-nav ul {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .hp-footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   OCULTAR FOOTER INYECTADO POR ELEMENTOR HEADER & FOOTER BUILDER
+   ========================================================================== */
+.hfe-footer-enabled footer#colophon,
+.ehf-footer #colophon,
+.elementor-location-footer,
+footer.hfe-site-footer {
+    display: none !important;
+}
+
+/* ==========================================================================
+   MI CUENTA (WOOCOMMERCE MY ACCOUNT) - DISEÑO MODERNO HUESO PRINT
+   ========================================================================== */
+
+.woocommerce-account .hp-main-content {
+    background: var(--hp-surface);
+    min-height: 70vh;
+}
+
+.woocommerce-account .woocommerce {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.woocommerce-account .woocommerce::before,
+.woocommerce-account .woocommerce::after {
+    display: none !important;
+}
+
+/* Si no ha iniciado sesión, el login/registro ocupa todo el ancho centrado */
+.woocommerce-account .woocommerce > .u-columns,
+.woocommerce-account .woocommerce > form.login,
+.woocommerce-account .woocommerce > .woocommerce-notices-wrapper:only-child {
+    grid-column: 1 / -1;
+}
+
+.woocommerce-MyAccount-navigation {
+    width: 100% !important;
+    float: none !important;
+    background: #FFFFFF;
+    border: 1.5px solid var(--hp-border);
+    border-radius: var(--hp-radius-lg);
+    padding: 14px;
+    box-shadow: var(--hp-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.woocommerce-MyAccount-navigation::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--hp-cyan) 0%, var(--hp-magenta) 35%, var(--hp-yellow) 70%, var(--hp-black) 100%);
+}
+
+.woocommerce-MyAccount-navigation ul {
+    list-style: none !important;
+    margin: 6px 0 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.woocommerce-MyAccount-navigation li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.woocommerce-MyAccount-navigation li a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--hp-text);
+    background: transparent;
+    transition: all 0.15s ease;
+}
+
+.woocommerce-MyAccount-navigation li a:hover {
+    background: var(--hp-surface);
+    color: var(--hp-red);
+    transform: translateX(3px);
+}
+
+.woocommerce-MyAccount-navigation li.is-active a {
+    background: var(--hp-black);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(17, 17, 17, 0.15);
+}
+
+.woocommerce-MyAccount-navigation li.woocommerce-MyAccount-navigation-link--customer-logout a {
+    color: var(--hp-red);
+    margin-top: 6px;
+    border-top: 1px dashed var(--hp-border);
+    border-radius: 0 0 8px 8px;
+    padding-top: 14px;
+}
+
+.woocommerce-MyAccount-content {
+    width: 100% !important;
+    float: none !important;
+    background: #FFFFFF;
+    border: 1.5px solid var(--hp-border);
+    border-radius: var(--hp-radius-lg);
+    padding: 32px;
+    box-shadow: var(--hp-shadow);
+    min-height: 280px;
+}
+
+.woocommerce-MyAccount-content p {
+    font-size: 15px;
+    color: var(--hp-text);
+    line-height: 1.7;
+}
+
+.woocommerce-MyAccount-content a {
+    font-weight: 700;
+    color: var(--hp-red);
+}
+
+/* Tablas limpias en Pedidos / Carrito / Checkout */
+.woocommerce table.shop_table {
+    border: 1.5px solid var(--hp-border);
+    border-radius: var(--hp-radius);
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #FFFFFF;
+}
+
+.woocommerce table.shop_table th {
+    background: var(--hp-surface);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--hp-text-muted);
+    padding: 14px 16px;
+    border-bottom: 1.5px solid var(--hp-border);
+}
+
+.woocommerce table.shop_table td {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-top: 1px solid var(--hp-border);
+    vertical-align: middle;
+}
+
+/* Botones y Formularios WooCommerce */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 8px;
+    padding: 10px 18px;
+    background: var(--hp-black);
+    color: #FFFFFF;
+    border: none;
+    transition: all 0.15s ease;
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover {
+    background: var(--hp-red);
+    color: #FFFFFF;
+}
+
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select {
+    border: 1.5px solid var(--hp-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    background: #FFFFFF;
+    color: var(--hp-black);
+    transition: border-color 0.15s;
+}
+
+.woocommerce form .form-row input.input-text:focus,
+.woocommerce form .form-row textarea:focus,
+.woocommerce form .form-row select:focus {
+    border-color: var(--hp-cyan);
+    outline: none;
+}
+
+@media (max-width: 860px) {
+    .woocommerce-account .woocommerce {
+        grid-template-columns: 1fr;
+    }
+    .woocommerce-MyAccount-content {
+        padding: 20px;
+    }
+}

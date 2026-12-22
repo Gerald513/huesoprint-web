@@ -1,0 +1,662 @@
+/* ===================================================
+   Estilos para el Cotizador General de Mi Imprenta
+   =================================================== */
+.mi-imprenta-calculator-card {
+    max-width: 650px;
+    margin: 25px auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: #2c3e50;
+    border: 1px solid #eef2f5;
+}
+
+.mi-imprenta-calculator-card .calculator-header {
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #f0f3f6;
+    padding-bottom: 15px;
+}
+
+.mi-imprenta-calculator-card .calculator-header h2 {
+    font-size: 24px;
+    margin: 0 0 8px;
+    color: #1a202c;
+}
+
+.mi-imprenta-calculator-card .calculator-header p {
+    color: #718096;
+    margin: 0;
+    font-size: 14px;
+}
+
+.mi-imprenta-calculator-card .form-group {
+    margin-bottom: 18px;
+}
+
+.mi-imprenta-calculator-card .form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.mi-imprenta-calculator-card .col {
+    flex: 1;
+}
+
+.mi-imprenta-calculator-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #4a5568;
+}
+
+.mi-imprenta-calculator-card .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+.mi-imprenta-calculator-card .form-control:focus {
+    border-color: #3182ce;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+}
+
+.mi-imprenta-calculator-card .quick-qty-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 10px 0 20px;
+    font-size: 13px;
+    color: #718096;
+}
+
+.mi-imprenta-calculator-card .btn-qty {
+    background: #edf2f7;
+    border: 1px solid #e2e8f0;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5568;
+    transition: all 0.2s ease;
+}
+
+.mi-imprenta-calculator-card .btn-qty:hover {
+    background: #e2e8f0;
+}
+
+.mi-imprenta-calculator-card .btn-qty.active {
+    background: #3182ce;
+    color: #ffffff;
+    border-color: #3182ce;
+}
+
+.mi-imprenta-calculator-card .calculator-result-box {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.mi-imprenta-calculator-card .result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.mi-imprenta-calculator-card .result-item .label {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.mi-imprenta-calculator-card .result-item .price-val {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.mi-imprenta-calculator-card .result-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    opacity: 0.9;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.mi-imprenta-calculator-card .discount-tag {
+    background: #10b981;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.mi-imprenta-calculator-card .btn-primary-action {
+    width: 100%;
+    margin-top: 15px;
+    background: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.mi-imprenta-calculator-card .btn-primary-action:hover {
+    background: #059669;
+}
+
+@media (max-width: 600px) {
+    .mi-imprenta-calculator-card .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* ===================================================
+   Caja de Carga de Archivos de Imprenta (WooCommerce)
+   Soporte para Productos Simples y Variables
+   =================================================== */
+.mi-imprenta-uploader-wrapper {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 20px 0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.mi-imprenta-uploader-wrapper .uploader-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.mi-imprenta-uploader-wrapper .uploader-icon {
+    font-size: 24px;
+}
+
+.mi-imprenta-uploader-wrapper .uploader-title-box strong {
+    font-size: 15px;
+    color: #0f172a;
+    display: block;
+}
+
+.mi-imprenta-uploader-wrapper .badge-required {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 2px;
+}
+
+.mi-imprenta-uploader-wrapper .badge-optional {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 2px;
+}
+
+/* Píldoras de Especificaciones de Calidad */
+.uploader-specs-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.uploader-specs-pills .spec-pill {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #334155;
+}
+
+.uploader-specs-pills .spec-dpi {
+    border-color: #38bdf8;
+    background: #f0f9ff;
+    color: #0369a1;
+}
+
+.uploader-specs-pills .spec-color {
+    border-color: #f472b6;
+    background: #fdf2f8;
+    color: #be185d;
+}
+
+.uploader-instructions {
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #92400e;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+/* Zona de Carga Drag & Drop */
+.uploader-dropzone {
+    position: relative;
+    border: 2px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 24px 16px;
+    text-align: center;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.uploader-dropzone:hover,
+.uploader-dropzone.dragover {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.uploader-dropzone.dropzone-error {
+    border-color: #ef4444 !important;
+    background: #fef2f2 !important;
+    animation: miImprentaShake 0.4s ease-in-out;
+}
+
+@keyframes miImprentaShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.uploader-input-file {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.dropzone-prompt .dropzone-cloud-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.dropzone-prompt .dropzone-text {
+    margin: 0;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.dropzone-prompt .dropzone-subtext {
+    margin: 4px 0 0;
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* Vista previa de archivo cargado */
+.dropzone-file-info {
+    position: relative;
+    z-index: 10;
+    text-align: left;
+}
+
+.file-info-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.file-ext-badge {
+    background: #0284c7;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+}
+
+.file-name-size {
+    flex: 1;
+    overflow: hidden;
+}
+
+.file-name {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-size {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.btn-remove-file {
+    background: #f1f5f9;
+    border: none;
+    color: #64748b;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-remove-file:hover {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+/* Semáforo de Evaluación de Calidad */
+.quality-assessment {
+    margin-top: 10px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.quality-assessment.warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.quality-assessment.danger {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+.quality-status {
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 2px;
+    color: #166534;
+}
+
+.quality-assessment.warning .quality-status {
+    color: #b45309;
+}
+
+.quality-assessment.danger .quality-status {
+    color: #991b1b;
+}
+
+.quality-details {
+    font-size: 11px;
+    color: #4b5563;
+}
+
+/* Enlace de descarga en Carrito */
+.cart-file-badge {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.cart-file-badge .download-link {
+    color: #0284c7;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* ===================================================
+   Barra de Seguimiento de Producción (Tracking)
+   =================================================== */
+.mi-imprenta-tracking-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 25px 0 35px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.mi-imprenta-tracking-card .tracking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+}
+
+.mi-imprenta-tracking-card .tracking-header h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #0f172a;
+}
+
+.mi-imprenta-tracking-card .tracking-order-num {
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.tracking-stepper-container {
+    position: relative;
+    margin: 30px 10px;
+}
+
+.tracking-stepper-line {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    right: 25px;
+    height: 4px;
+    background: #e2e8f0;
+    z-index: 1;
+}
+
+.tracking-stepper-line-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7 0%, #10b981 100%);
+    transition: width 0.4s ease;
+}
+
+.tracking-steps-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+}
+
+.tracking-step-item {
+    text-align: center;
+    flex: 1;
+}
+
+.tracking-step-item .step-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.tracking-step-item.completed .step-circle {
+    background: #10b981;
+    border-color: #10b981;
+    color: #ffffff;
+}
+
+.tracking-step-item.current .step-circle {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.25);
+}
+
+.tracking-step-item .step-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    display: block;
+}
+
+.tracking-step-item.current .step-label {
+    color: #0284c7;
+    font-weight: 700;
+}
+
+.tracking-step-item.completed .step-label {
+    color: #10b981;
+}
+
+.tracking-current-message {
+    background: #f8fafc;
+    border-left: 4px solid #0284c7;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-top: 25px;
+    color: #334155;
+}
+
+@media (max-width: 600px) {
+    .tracking-steps-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .tracking-stepper-line {
+        display: none;
+    }
+    .tracking-step-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+    }
+    .tracking-step-item .step-circle {
+        margin: 0;
+    }
+}
+
+/* ===================================================
+   Modo Cotización (Productos sin precio inicial)
+   =================================================== */
+.mi-imprenta-quote-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1.5px solid #6ee7b7;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 8px 0;
+    box-shadow: 0 1px 3px rgba(6, 95, 70, 0.08);
+}
+
+.mi-imprenta-quote-badge-small {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Biblioteca de Diseños Guardados del Cliente */
+.mi-saved-designs-toggle-bar {
+    transition: all 0.2s ease;
+}
+#btn-toggle-saved-library {
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    user-select: none;
+}
+#btn-toggle-saved-library:hover {
+    background-color: #15803d !important;
+    transform: translateY(-1px);
+}
+#btn-toggle-saved-library:active {
+    transform: translateY(0);
+}
+.mi-saved-chip {
+    transition: all 0.2s ease !important;
+}
+.mi-saved-chip:hover {
+    border-color: #16a34a !important;
+    background: #f0fdf4 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.15) !important;
+}
+
+#btn-change-to-another:hover {
+    background-color: #eff6ff !important;
+    border-color: #1d4ed8 !important;
+    color: #1d4ed8 !important;
+}
+
+#btn-cancel-saved-design:hover {
+    background-color: #fef2f2 !important;
+    border-color: #ef4444 !important;
+    color: #b91c1c !important;
+}
+
+
+

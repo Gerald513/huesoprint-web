@@ -1,0 +1,21 @@
+# Datos persistentes y subidas (se montan por volumen en EasyPanel)
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/cache/
+wp-content/debug.log
+
+# Configuraciones locales, secretos y dumps
+wp-config-local.php
+.env
+.env.*
+*.sql
+*.sql.gz
+*.log
+
+# Dependencias y archivos del sistema
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,608 @@
+/**
+ * Estudio Vectorial - Mi Vector
+ * Estilo Ilustrador / Figma minimalista y enfocado a producción de imprenta
+ * Autor: Gerald Alberto
+ */
+
+/* ==========================================================================
+   MODAL OVERLAY & APP SHELL
+   ========================================================================== */
+
+#mi-vector-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(4px);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e2e8f0;
+    box-sizing: border-box;
+}
+
+#mi-vector-modal-overlay * {
+    box-sizing: border-box;
+}
+
+#mi-vector-studio-app {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    background: #18181b;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   TOPBAR
+   ========================================================================== */
+
+.mv-topbar {
+    height: 54px;
+    background: #202024;
+    border-bottom: 1px solid #2e2e34;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 20;
+    user-select: none;
+}
+
+.mv-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mv-logo {
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: -0.3px;
+}
+
+.mv-product-title {
+    font-size: 13px;
+    color: #94a3b8;
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-left: 1px solid #33333d;
+    padding-left: 12px;
+}
+
+.mv-dimensions-badge {
+    font-size: 11px;
+    background: #2e2e38;
+    color: #38bdf8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+.mv-topbar-center {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mv-divider {
+    width: 1px;
+    height: 20px;
+    background: #33333d;
+    margin: 0 6px;
+}
+
+.mv-btn-icon {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #cbd5e1;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mv-btn-icon:hover {
+    background: #2e2e38;
+    color: #ffffff;
+    border-color: #3e3e4a;
+}
+
+.mv-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mv-btn-close {
+    background: transparent;
+    border: 1px solid #3f3f46;
+    color: #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.mv-btn-close:hover {
+    background: #27272a;
+    color: #ef4444;
+    border-color: #ef4444;
+}
+
+.mv-btn-save-primary {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    border: none;
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+    transition: all 0.15s;
+}
+
+.mv-btn-save-primary:hover {
+    background: linear-gradient(135deg, #4f46e5, #4338ca);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.5);
+}
+
+.mv-btn-save-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================================================
+   WORKSPACE (TOOLS | DRAWER | CANVAS | PROPERTIES)
+   ========================================================================== */
+
+.mv-workspace {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    height: calc(100vh - 54px);
+}
+
+/* --- BARRA DE HERRAMIENTAS IZQUIERDA --- */
+.mv-toolbar {
+    width: 68px;
+    background: #202024;
+    border-right: 1px solid #2e2e34;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    gap: 6px;
+    z-index: 15;
+}
+
+.mv-tool-btn {
+    width: 54px;
+    height: 52px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #a1a1aa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+    padding: 4px;
+}
+
+.mv-tool-btn .tool-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.mv-tool-btn .tool-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.mv-tool-btn:hover {
+    background: #2a2a30;
+    color: #ffffff;
+}
+
+.mv-tool-btn.active {
+    background: #3730a3;
+    color: #ffffff;
+    border-color: #6366f1;
+}
+
+/* --- CAJÓN SECUNDARIO (DRAWER) --- */
+.mv-drawer {
+    width: 250px;
+    background: #242429;
+    border-right: 1px solid #2e2e34;
+    overflow-y: auto;
+    padding: 16px;
+    z-index: 10;
+    display: none;
+}
+
+.mv-drawer.open {
+    display: block;
+}
+
+.mv-drawer h3 {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mv-btn-block {
+    width: 100%;
+    background: #2f2f37;
+    border: 1px solid #3e3e4a;
+    color: #f1f5f9;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mv-btn-block:hover {
+    background: #3b3b46;
+    border-color: #6366f1;
+    color: #ffffff;
+}
+
+.mv-shapes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.mv-shape-btn {
+    width: 100%;
+    background: #2f2f37;
+    border: 1px solid #3e3e4a;
+    color: #f1f5f9;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.mv-shape-btn:hover {
+    background: #3b3b46;
+    border-color: #6366f1;
+    color: #ffffff;
+}
+
+/* Dropzone de subida */
+.mv-upload-dropzone {
+    border: 2px dashed #4b5563;
+    border-radius: 8px;
+    padding: 24px 12px;
+    text-align: center;
+    background: #1e1e24;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.mv-upload-dropzone:hover {
+    border-color: #6366f1;
+    background: #252530;
+}
+
+.mv-upload-dropzone input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.mv-upload-dropzone span {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.mv-upload-dropzone strong {
+    display: block;
+    font-size: 12.5px;
+    color: #f1f5f9;
+}
+
+.mv-upload-dropzone small {
+    display: block;
+    font-size: 10.5px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+/* Paleta de colores fondo */
+.mv-color-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.color-swatch {
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.color-swatch:hover {
+    transform: scale(1.08);
+    border-color: #ffffff;
+}
+
+/* --- ÁREA CENTRAL DE LIENZO (ARTBOARD) --- */
+.mv-canvas-area {
+    flex: 1;
+    background: #121214;
+    background-image: radial-gradient(#27272a 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 40px;
+    position: relative;
+}
+
+.mv-artboard-wrapper {
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    background: #ffffff;
+    line-height: 0;
+    transition: box-shadow 0.2s;
+}
+
+/* Fabric canvas wrapper custom styling */
+.canvas-container {
+    margin: 0 auto;
+}
+
+/* --- PANEL DERECHO DE PROPIEDADES --- */
+.mv-properties-panel {
+    width: 260px;
+    background: #202024;
+    border-left: 1px solid #2e2e34;
+    padding: 16px;
+    overflow-y: auto;
+    z-index: 15;
+}
+
+.mv-prop-header {
+    border-bottom: 1px solid #2e2e34;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+}
+
+#mv-selected-type-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #818cf8;
+}
+
+.mv-prop-group {
+    margin-bottom: 16px;
+    border-bottom: 1px solid #2a2a30;
+    padding-bottom: 14px;
+}
+
+.mv-prop-group:last-child {
+    border-bottom: none;
+}
+
+.mv-prop-group label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.mv-prop-group select,
+.mv-prop-group input[type="text"],
+.mv-prop-group input[type="number"] {
+    width: 100%;
+    background: #18181b;
+    border: 1px solid #3f3f46;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.mv-prop-group select:focus,
+.mv-prop-group input[type="text"]:focus,
+.mv-prop-group input[type="number"]:focus {
+    border-color: #6366f1;
+}
+
+.mv-style-btn {
+    flex: 1;
+    background: #18181b;
+    border: 1px solid #3f3f46;
+    color: #cbd5e1;
+    border-radius: 5px;
+    padding: 6px 0;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+}
+
+.mv-style-btn.active {
+    background: #4338ca;
+    color: #ffffff;
+    border-color: #6366f1;
+}
+
+.mv-style-btn:hover {
+    border-color: #6366f1;
+}
+
+.mv-align-btn {
+    width: 100%;
+    background: #18181b;
+    border: 1px solid #3f3f46;
+    color: #cbd5e1;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.mv-align-btn:hover {
+    background: #27272a;
+    border-color: #71717a;
+    color: #ffffff;
+}
+
+/* Spinner / Loader */
+.mv-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: mv-spin 0.8s linear infinite;
+}
+
+@keyframes mv-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- BIBLIOTECA DE ELEMENTOS PREDISEÑADOS --- */
+.mv-elements-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.mv-drawer-select,
+.mv-drawer-input {
+    width: 100%;
+    background: #18181b;
+    border: 1px solid #3f3f46;
+    color: #ffffff;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    outline: none;
+}
+
+.mv-drawer-select:focus,
+.mv-drawer-input:focus {
+    border-color: #6366f1;
+}
+
+.mv-elements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.mv-element-card {
+    background: #2f2f37;
+    border: 1px solid #3e3e4a;
+    border-radius: 6px;
+    padding: 8px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+}
+
+.mv-element-card:hover {
+    background: #3b3b46;
+    border-color: #6366f1;
+    transform: translateY(-1px);
+}
+
+.mv-element-thumb {
+    width: 100%;
+    height: 60px;
+    background: #f8fafc;
+    border-radius: 4px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mv-element-thumb img {
+    max-width: 100%;
+    max-height: 48px;
+    object-fit: contain;
+}
+
+.mv-element-title {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #e2e8f0;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}

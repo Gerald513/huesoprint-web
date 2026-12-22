@@ -1,0 +1,69 @@
+/* Estilos para el Panel Admin de Mi Imprenta */
+.mi-imprenta-wrap {
+    margin-top: 20px;
+}
+
+.mi-imprenta-header {
+    background: #ffffff;
+    padding: 24px 28px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    border-left: 5px solid #2271b1;
+}
+
+.mi-imprenta-header h1 {
+    font-size: 24px;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mi-imprenta-tagline {
+    color: #646970;
+    margin: 0;
+    font-size: 14px;
+}
+
+.mi-imprenta-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.mi-imprenta-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 15px;
+    border: 1px solid #c3c4c7;
+}
+
+.mi-imprenta-card .card-icon {
+    font-size: 32px;
+    color: #2271b1;
+}
+
+.mi-imprenta-card .card-content h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.mi-imprenta-card .card-content p {
+    color: #50575e;
+    font-size: 13px;
+    margin: 0 0 12px;
+}
+
+.badge-success {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}

@@ -1,0 +1,252 @@
+/* Portal Frontend - A Prueba de Idiotas */
+.apdi-portal-wrap {
+    max-width: 1200px;
+    margin: 10px auto 40px;
+}
+
+.apdi-portal-header {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.apdi-role-pill {
+    display: inline-block;
+    background: #111111;
+    color: #fff200;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.4px;
+}
+
+.apdi-header-right {
+    display: flex;
+    gap: 10px;
+}
+
+.apdi-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.apdi-tab-btn {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.apdi-tab-btn.active {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+}
+
+.apdi-tab-panel {
+    display: none;
+}
+
+.apdi-tab-panel.active {
+    display: block;
+}
+
+.apdi-card,
+.apdi-login-card,
+.apdi-order-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.apdi-login-card {
+    max-width: 440px;
+    margin: 30px auto;
+}
+
+.apdi-login-card input[type="text"],
+.apdi-login-card input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 4px;
+}
+
+.apdi-login-card input[type="submit"] {
+    width: 100%;
+    background: #e30613;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.apdi-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.apdi-order-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.apdi-muted {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.apdi-status-badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.apdi-order-items {
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.apdi-order-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+.apdi-file-btn {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.apdi-order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.apdi-quote-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+.apdi-quote-inline input {
+    padding: 8px 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.apdi-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.apdi-btn-primary { background: #e30613; color: #ffffff; }
+.apdi-btn-dark { background: #111111; color: #ffffff; }
+.apdi-btn-success { background: #16a34a; color: #ffffff; }
+.apdi-btn-info { background: #00aeef; color: #111111; }
+.apdi-btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+.apdi-btn-outline { background: #ffffff; color: #111111; border-color: #cbd5e1; }
+
+.apdi-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.apdi-form-grid label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 4px;
+}
+
+.apdi-form-grid input,
+.apdi-form-grid select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+}
+
+.apdi-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.apdi-table th,
+.apdi-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13.5px;
+}
+
+.apdi-table th {
+    background: #f8fafc;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: #64748b;
+}
