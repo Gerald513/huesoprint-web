@@ -1,60 +1,57 @@
 <?php
 /**
- * Configuración de WordPress lista para producción en EasyPanel (Docker)
- * y desarrollo local en XAMPP (vía wp-config-local.php).
+ * Configuración de WordPress lista para EasyPanel (Docker) y XAMPP local.
  */
 
 if ( file_exists( __DIR__ . '/wp-config-local.php' ) ) {
 	require_once __DIR__ . '/wp-config-local.php';
 } else {
-	// Helper para leer variables de entorno con valor por defecto
 	$env_or = static function ( $key, $default = '' ) {
 		$val = getenv( $key );
 		return ( false !== $val && '' !== $val ) ? $val : $default;
 	};
 
-	// ** Ajustes de MySQL desde Variables de Entorno ** //
+	// Base de datos (únicas 4 variables necesarias en EasyPanel)
 	define( 'DB_NAME', $env_or( 'WORDPRESS_DB_NAME', 'huesoprint' ) );
 	define( 'DB_USER', $env_or( 'WORDPRESS_DB_USER', 'wordpress' ) );
 	define( 'DB_PASSWORD', $env_or( 'WORDPRESS_DB_PASSWORD', '' ) );
-	define( 'DB_HOST', $env_or( 'WORDPRESS_DB_HOST', 'mysql:3306' ) );
+	define( 'DB_HOST', $env_or( 'WORDPRESS_DB_HOST', 'probando_mysql:3306' ) );
 	define( 'DB_CHARSET', 'utf8mb4' );
 	define( 'DB_COLLATE', '' );
 
-	// ** Claves únicas de autenticación desde Variables de Entorno ** //
-	define( 'AUTH_KEY',         $env_or( 'WORDPRESS_AUTH_KEY',         'change-me-in-easypanel' ) );
-	define( 'SECURE_AUTH_KEY',  $env_or( 'WORDPRESS_SECURE_AUTH_KEY',  'change-me-in-easypanel' ) );
-	define( 'LOGGED_IN_KEY',    $env_or( 'WORDPRESS_LOGGED_IN_KEY',    'change-me-in-easypanel' ) );
-	define( 'NONCE_KEY',        $env_or( 'WORDPRESS_NONCE_KEY',        'change-me-in-easypanel' ) );
-	define( 'AUTH_SALT',        $env_or( 'WORDPRESS_AUTH_SALT',        'change-me-in-easypanel' ) );
-	define( 'SECURE_AUTH_SALT', $env_or( 'WORDPRESS_SECURE_AUTH_SALT', 'change-me-in-easypanel' ) );
-	define( 'LOGGED_IN_SALT',   $env_or( 'WORDPRESS_LOGGED_IN_SALT',   'change-me-in-easypanel' ) );
-	define( 'NONCE_SALT',       $env_or( 'WORDPRESS_NONCE_SALT',       'change-me-in-easypanel' ) );
+	// Claves/Salts automáticas persistentes (no requieren variables de entorno)
+	$salts_file = __DIR__ . '/wp-content/uploads/.wp-salts.php';
+	if ( ! file_exists( $salts_file ) && is_writable( dirname( $salts_file ) ) ) {
+		$keys = array(
+			'AUTH_KEY', 'SECURE_AUTH_KEY', 'LOGGED_IN_KEY', 'NONCE_KEY',
+			'AUTH_SALT', 'SECURE_AUTH_SALT', 'LOGGED_IN_SALT', 'NONCE_SALT',
+		);
+		$php = "<?php\n";
+		foreach ( $keys as $k ) {
+			$secret = bin2hex( random_bytes( 32 ) );
+			$php .= "define( '{$k}', '{$secret}' );\n";
+		}
+		@file_put_contents( $salts_file, $php );
+	}
+	if ( file_exists( $salts_file ) ) {
+		require_once $salts_file;
+	}
 
 	$table_prefix = $env_or( 'WORDPRESS_TABLE_PREFIX', 'wp_' );
-
-	define( 'WP_DEBUG', filter_var( $env_or( 'WP_DEBUG', 'false' ), FILTER_VALIDATE_BOOLEAN ) );
+	define( 'WP_DEBUG', false );
 	define( 'FS_METHOD', 'direct' );
 
-	// Soporte de HTTPS detrás de Proxy Inverso (EasyPanel / Traefik)
+	// Soporte HTTPS detrás del proxy de EasyPanel + URL automática
 	if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && false !== strpos( $_SERVER['HTTP_X_FORWARDED_PROTO'], 'https' ) ) {
 		$_SERVER['HTTPS'] = 'on';
 	}
-
-	// URL dinámica o configurada por variable de entorno (WP_HOME / WP_SITEURL)
-	$wp_home = $env_or( 'WP_HOME', '' );
-	$wp_site = $env_or( 'WP_SITEURL', '' );
-	if ( '' !== $wp_home ) {
-		define( 'WP_HOME', rtrim( $wp_home, '/' ) );
-	}
-	if ( '' !== $wp_site ) {
-		define( 'WP_SITEURL', rtrim( $wp_site, '/' ) );
-	} elseif ( '' !== $wp_home ) {
-		define( 'WP_SITEURL', rtrim( $wp_home, '/' ) );
+	if ( ! empty( $_SERVER['HTTP_HOST'] ) ) {
+		$scheme = ( ! empty( $_SERVER['HTTPS'] ) && 'off' !== $_SERVER['HTTPS'] ) ? 'https' : 'http';
+		$auto_url = $scheme . '://' . $_SERVER['HTTP_HOST'];
+		define( 'WP_HOME', $env_or( 'WP_HOME', $auto_url ) );
+		define( 'WP_SITEURL', $env_or( 'WP_SITEURL', $auto_url ) );
 	}
 }
-
-/* ¡Eso es todo, deja de editar! Feliz blogging */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
