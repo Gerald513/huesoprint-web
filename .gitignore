@@ -15,7 +15,7 @@ wp-config-local.php
 
 # Dependencias y archivos del sistema
 node_modules/
-vendor/
+/vendor/
 .DS_Store
 Thumbs.db
 desktop.ini
